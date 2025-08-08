@@ -101,3 +101,122 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "تطوير منصة تداول ذكية تدعم جميع أنواع الأصول مع التركيز على منصة بوكيت أوبشن. المطلوب اختبار الوظائف الحالية وإضافة تكامل مع APIs لبيانات السوق مع الأولوية لمنصة Pocket Option."
+
+backend:
+  - task: "إعداد واختبار API endpoints الأساسية"
+    implemented: true
+    working: "NA"  # needs testing
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إنشاء endpoints أساسية للتوصيات، بيانات السوق، التحليلات، والإعدادات. تحتاج لاختبار."
+
+  - task: "اختبار إرسال إشعارات Telegram"
+    implemented: true
+    working: "NA"  # needs testing
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إعداد وظيفة إرسال Telegram. تحتاج لاختبار مع التوكن المُعطى."
+
+  - task: "تكامل APIs لبيانات السوق (Alpha Vantage, FRED, News API)"
+    implemented: false
+    working: "NA"
+    file: "/app/backend/server.py"  
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إضافة مفاتيح API إلى .env. يحتاج تطوير وحدات جلب البيانات الحقيقية."
+
+  - task: "إعداد نماذج قاعدة البيانات للتوصيات والمستخدمين"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إنشاء نماذج البيانات للتوصيات والإعدادات. تحتاج اختبار قاعدة البيانات."
+
+  - task: "تطوير وحدة تحليل الذكاء الاصطناعي"
+    implemented: false
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "يوجد محاكاة للتحليل الذكي. يحتاج تطوير تحليل حقيقي باستخدام RSI, MACD."
+
+  - task: "تطوير تكامل منصة بوكيت أوبشن"
+    implemented: false
+    working: "NA"
+    file: "غير موجود"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main" 
+        comment: "لم يتم البدء. يحتاج بحث عن API لمنصة Pocket Option وطرق التكامل."
+
+frontend:
+  - task: "عرض الواجهة الأساسية والتنقل"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "تم حل مشكلة toFixed. الواجهة تعمل بشكل صحيح."
+
+  - task: "عرض التوصيات والبيانات"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إعداد مكونات عرض التوصيات. تحتاج اختبار مع البيانات الحقيقية."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "إعداد واختبار API endpoints الأساسية"
+    - "اختبار إرسال إشعارات Telegram"
+    - "تطوير تكامل منصة بوكيت أوبشن"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "تم إضافة مفاتيح API (Alpha Vantage, FRED, News API) إلى .env. بدء التركيز على منصة Pocket Option كأولوية. الحاجة لاختبار الـ backend APIs والتكامل مع Telegram."
