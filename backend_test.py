@@ -11,7 +11,7 @@ from datetime import datetime
 import uuid
 
 class TradingPlatformTester:
-    def __init__(self, base_url="https://6f02cae6-7d21-4f8e-b07f-0fe668673f30.preview.emergentagent.com"):
+    def __init__(self, base_url="https://86d30ed2-a77a-402f-a462-58092717443b.preview.emergentagent.com"):
         self.base_url = base_url
         self.tests_run = 0
         self.tests_passed = 0
