@@ -34,7 +34,7 @@ TELEGRAM_USER_ID = "1039954480"
 
 # نماذج البيانات
 class TradingRecommendation(BaseModel):
-    id: str
+    id: Optional[str] = None
     platform: str
     asset_type: str  # forex, crypto, stocks, commodities, binary_options
     symbol: str
@@ -46,7 +46,7 @@ class TradingRecommendation(BaseModel):
     time_frame: str  # 5min, 15min, 1h, 4h, 1d
     analysis_type: str  # manual/ai
     reasoning: str
-    timestamp: datetime
+    timestamp: Optional[datetime] = None
     status: str = "active"  # active, closed, cancelled
     result: Optional[str] = None  # win/loss
 
