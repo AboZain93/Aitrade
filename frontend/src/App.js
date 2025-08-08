@@ -314,11 +314,11 @@ function App() {
           {change >= 0 ? <TrendingUp size={16} /> : <TrendingDown size={16} />}
         </span>
       </div>
-      <div className="market-price">${price.toLocaleString()}</div>
+      <div className="market-price">${Number(price).toLocaleString()}</div>
       <div className={`market-change-text ${change >= 0 ? 'positive' : 'negative'}`}>
-        {change >= 0 ? '+' : ''}{change.toFixed(4)} ({changePercent.toFixed(2)}%)
+        {change >= 0 ? '+' : ''}{Number(change).toFixed(4)} ({Number(changePercent).toFixed(2)}%)
       </div>
-      <div className="market-volume">Vol: {volume.toLocaleString()}</div>
+      <div className="market-volume">Vol: {Number(volume).toLocaleString()}</div>
     </div>
   );
 
