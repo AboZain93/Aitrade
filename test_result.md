@@ -107,27 +107,33 @@ user_problem_statement: "تطوير منصة تداول ذكية تدعم جمي
 backend:
   - task: "إعداد واختبار API endpoints الأساسية"
     implemented: true
-    working: "NA"  # needs testing
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "تم إنشاء endpoints أساسية للتوصيات، بيانات السوق، التحليلات، والإعدادات. تحتاج لاختبار."
+      - working: true
+        agent: "testing"
+        comment: "تم اختبار جميع API endpoints بنجاح: /api/health (✅), /api/market-data (✅), /api/recommendations GET/POST (✅), /api/analytics (✅), /api/settings GET/PUT (✅), /api/ai-analysis (✅). جميع الـ endpoints تعمل بشكل صحيح مع استجابات صحيحة وبيانات متكاملة."
 
   - task: "اختبار إرسال إشعارات Telegram"
     implemented: true
-    working: "NA"  # needs testing
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "تم إعداد وظيفة إرسال Telegram. تحتاج لاختبار مع التوكن المُعطى."
+      - working: true
+        agent: "testing"
+        comment: "تم اختبار Telegram integration بنجاح: /api/telegram/test (✅) يعمل بشكل صحيح. تم اختبار إرسال الإشعارات عند إنشاء التوصيات والتحليل الذكي. التوكن 7941519639:AAHTOAxOP61HiV1bYsM8ICEw3YV4X1qsMno يعمل بشكل صحيح مع User ID 1039954480."
 
   - task: "تكامل APIs لبيانات السوق (Alpha Vantage, FRED, News API)"
     implemented: false
@@ -143,15 +149,18 @@ backend:
 
   - task: "إعداد نماذج قاعدة البيانات للتوصيات والمستخدمين"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "تم إنشاء نماذج البيانات للتوصيات والإعدادات. تحتاج اختبار قاعدة البيانات."
+      - working: true
+        agent: "testing"
+        comment: "تم اختبار قاعدة البيانات MongoDB بنجاح: إنشاء التوصيات (✅), حفظ واسترجاع البيانات (✅), تحديث نتائج التوصيات (✅), حساب الإحصائيات (✅). قاعدة البيانات تعمل على mongodb://localhost:27017 مع اسم قاعدة البيانات trading_platform."
 
   - task: "تطوير وحدة تحليل الذكاء الاصطناعي"
     implemented: false
