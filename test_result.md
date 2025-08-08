@@ -219,9 +219,9 @@ metadata:
 
 test_plan:
   current_focus:
-    - "إعداد واختبار API endpoints الأساسية"
-    - "اختبار إرسال إشعارات Telegram"
+    - "تكامل APIs لبيانات السوق (Alpha Vantage, FRED, News API)"
     - "تطوير تكامل منصة بوكيت أوبشن"
+    - "تطوير وحدة تحليل الذكاء الاصطناعي"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
