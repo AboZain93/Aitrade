@@ -65,6 +65,13 @@ class Settings(BaseModel):
     language: str = "ar"
     theme: str = "dark"
     ai_analysis_enabled: bool = True
+    # إعدادات الإشارات التلقائية
+    auto_signals_enabled: bool = False
+    signals_interval_minutes: int = 30  # الفترة الزمنية بين الإشارات بالدقائق
+    minimum_confidence_level: float = 75.0  # الحد الأدنى لنسبة الثقة المطلوبة
+    max_daily_signals: int = 10  # الحد الأقصى للإشارات اليومية
+    trading_hours_start: str = "09:00"  # بداية ساعات التداول
+    trading_hours_end: str = "17:00"  # نهاية ساعات التداول
 
 # Helper Functions
 def send_telegram_message(message: str, chat_id: str = TELEGRAM_USER_ID):
