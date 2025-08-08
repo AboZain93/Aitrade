@@ -260,7 +260,13 @@ async def get_settings():
                 "telegram_enabled": True,
                 "language": "ar",
                 "theme": "dark",
-                "ai_analysis_enabled": True
+                "ai_analysis_enabled": True,
+                "auto_signals_enabled": False,
+                "signals_interval_minutes": 30,
+                "minimum_confidence_level": 75.0,
+                "max_daily_signals": 10,
+                "trading_hours_start": "09:00",
+                "trading_hours_end": "17:00"
             }
             db.settings.insert_one(default_settings)
             settings = default_settings
